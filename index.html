@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JT72 - Eventos e Manutenção de Motos</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- CABEÇALHO -->
+    <header class="header">
+      <nav class="navbar">
+        <div class="logo">
+          <h1>JT72 Eventos</h1>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#home">Início</a></li>
+          <li><a href="#about">Sobre</a></li>
+          <li><a href="#events">Eventos</a></li>
+          <li><a href="#past-events">Eventos Passados</a></li>
+          <li><a href="#contact">Contato</a></li>
+          <li id="login-li">
+            <button id="login-btn" class="btn-secondary">Login</button>
+          </li>
+          <li id="user-info-li" style="display: none">
+            <span class="user-info" id="userInfo">
+              👤 <span id="userName"></span>
+            </span>
+          </li>
+          <li id="logout-li" style="display: none">
+            <button id="logout-btn" class="btn-secondary">Logout</button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- SEÇÃO HERO (Apresentação) -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>JT72: Manutenção e Eventos de Motos</h1>
+        <p>
+          Qualidade, segurança e adrenalina para motociclistas de todos os
+          níveis
+        </p>
+        <button class="btn-primary">Explore Nossos Eventos</button>
+      </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE -->
+    <section id="about" class="about">
+      <h2>Sobre a JT72 Eventos e Manutenção</h2>
+      <div class="about-mask"></div>
+      <p>
+        A JT72 é especializada em manutenção completa de motocicletas e
+        organização de eventos para motociclistas. Atendemos desde revisão
+        preventiva, troca de peças e customização até encontros, passeios e
+        campeonatos off-road. Nosso compromisso é garantir segurança,
+        performance e muita emoção para quem vive a paixão por motos.
+      </p>
+    </section>
+
+    <!-- SEÇÃO EVENTOS (Principal) -->
+    <section id="events" class="events">
+      <h2>Nossos Eventos</h2>
+      <div class="events-container">
+        <!-- Evento 1 -->
+        <div class="event-card">
+          <img
+            src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=400&q=80"
+            alt="Moto na pista"
+          />
+          <div class="event-date">
+            <span class="day">15</span>
+            <span class="month">ABR</span>
+          </div>
+          <div class="event-details">
+            <h3>Workshop de Manutenção de Motos</h3>
+            <p><strong>Horário:</strong> 14h - 17h</p>
+            <p><strong>Local:</strong> São Paulo - SP</p>
+            <p class="description">
+              Curso prático de revisão, troca de óleo, freios e ajustes de
+              suspensão para garantir a melhor performance da sua motocicleta.
+            </p>
+            <button class="btn-secondary">Inscrever-se</button>
+          </div>
+        </div>
+
+        <!-- Evento 2 -->
+        <div class="event-card">
+          <img
+            src="imagens/553312321_18527017105010964_4245636374920826567_n.jpg"
+            alt="Pista de moto"
+          />
+          <div class="event-date">
+            <span class="day">22</span>
+            <span class="month">ABR</span>
+          </div>
+          <div class="event-details">
+            <h3>Rally de Motociclistas</h3>
+            <p><strong>Horário:</strong> 10h - 18h</p>
+            <p><strong>Local:</strong> Rio de Janeiro - RJ</p>
+            <p class="description">
+              Trilha off-road de 80 km com paradas técnicas e convivência entre
+              fãs de duas rodas, com apoio total de mecânicos e equipe de
+              segurança.
+            </p>
+            <button class="btn-secondary">Inscrever-se</button>
+          </div>
+        </div>
+
+        <!-- Evento 3 -->
+        <div class="event-card">
+          <img
+            src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=400&q=80"
+            alt="Evento motoclube"
+          />
+          <div class="event-date">
+            <span class="day">30</span>
+            <span class="month">ABR</span>
+          </div>
+          <div class="event-details">
+            <h3>Webinar ao Vivo: Dicas de Personalização de Motos</h3>
+            <p><strong>Horário:</strong> 15h - 16h30</p>
+            <p><strong>Local:</strong> Online</p>
+            <p class="description">
+              Técnicas de customização, pintura e escolha de acessórios para
+              transformar sua motocicleta em um modelo único.
+            </p>
+            <button class="btn-secondary">Inscrever-se</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO EVENTOS PASSADOS -->
+    <section id="past-events" class="past-events">
+      <h2>Eventos Passados</h2>
+      <div class="filter-container">
+        <input
+          type="text"
+          id="filter-input"
+          class="filter-input"
+          placeholder="Busque por nome do evento ou vencedor..."
+        />
+        <select id="filter-type" class="filter-select">
+          <option value="">Todos os Eventos</option>
+          <option value="workshop">Workshop</option>
+          <option value="rally">Rally</option>
+          <option value="meet">Encontro</option>
+          <option value="competição">Competição</option>
+        </select>
+        <button id="filter-btn" class="btn-primary">Filtrar</button>
+      </div>
+      <div id="past-events-list" class="past-events-list"></div>
+    </section>
+
+    <!-- SEÇÃO CONTATO -->
+    <section id="contact" class="contact">
+      <h2>Entre em Contato</h2>
+      <div class="contact-info">
+        <p><strong>Email:</strong> contato@minhaempresa.com</p>
+        <p><strong>Telefone:</strong> (11) 99999-9999</p>
+        <p><strong>Endereço:</strong> Rua Principal, 123 - São Paulo, SP</p>
+      </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+      <p>&copy; 2026 JT72 Eventos. Todos os direitos reservados.</p>
+      <div class="social-links">
+        <a href="#">Facebook</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+      </div>
+    </footer>
+
+    <!-- MODAL DE DETALHES DO EVENTO -->
+    <div id="details-modal" class="modal">
+      <div class="modal-content details-content">
+        <span class="close" id="close-details">&times;</span>
+        <div id="modal-details-body"></div>
+      </div>
+    </div>
+
+    <!-- MODAL DE LOGIN -->
+    <div id="login-modal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Login</h2>
+        <form id="login-form">
+          <label for="username">Usuário:</label>
+          <input type="text" id="username" name="username" required />
+          <label for="password">Senha:</label>
+          <input type="password" id="password" name="password" required />
+          <button type="submit" class="btn-primary">Entrar</button>
+        </form>
+        <p id="login-message"></p>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

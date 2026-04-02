@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel Administrativo - JT72 Eventos</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- CABEÇALHO ADMIN -->
+    <header class="header">
+      <nav class="navbar">
+        <div class="logo">
+          <h1>JT72 Eventos - Painel Admin</h1>
+        </div>
+        <ul class="nav-links">
+          <li><span class="admin-user" id="adminUser">Administrador</span></li>
+          <li>
+            <a
+              href="index.html"
+              class="btn-secondary"
+              style="text-decoration: none; display: inline-block"
+              >🏠 Home</a
+            >
+          </li>
+          <li>
+            <button id="logout-admin-btn" class="btn-secondary">Logout</button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- SEÇÃO ADMIN -->
+    <section class="admin-container">
+      <aside class="admin-sidebar">
+        <h2>Menu Administrativo</h2>
+        <ul class="admin-menu">
+          <li>
+            <a
+              href="#dashboard"
+              class="menu-item active"
+              data-section="dashboard"
+            >
+              📊 Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="#eventos" class="menu-item" data-section="eventos">
+              📅 Gerenciar Eventos
+            </a>
+          </li>
+          <li>
+            <a
+              href="#criar-evento"
+              class="menu-item"
+              data-section="criar-evento"
+            >
+              ➕ Criar Novo Evento
+            </a>
+          </li>
+          <li>
+            <a href="#usuarios" class="menu-item" data-section="usuarios">
+              👥 Lista de Usuários
+            </a>
+          </li>
+          <li>
+            <a href="#relatorios" class="menu-item" data-section="relatorios">
+              📈 Relatórios
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="admin-content">
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="admin-section active">
+          <h2>Dashboard</h2>
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <h3>Total de Eventos</h3>
+              <p class="stat-number" id="totalEventos">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Usuários Cadastrados</h3>
+              <p class="stat-number" id="totalUsuarios">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Eventos Ativos</h3>
+              <p class="stat-number" id="eventosAtivos">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Inscrições Pendentes</h3>
+              <p class="stat-number" id="inscricoesPendentes">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GERENCIAR EVENTOS -->
+        <div id="eventos" class="admin-section">
+          <h2>Gerenciar Eventos</h2>
+          <div class="events-management">
+            <input
+              type="text"
+              id="searchEventos"
+              placeholder="Buscar eventos..."
+              class="search-box"
+            />
+            <div id="eventosList" class="events-list">
+              <p>Carregando eventos...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CRIAR NOVO EVENTO -->
+        <div id="criar-evento" class="admin-section">
+          <h2>Criar Novo Evento</h2>
+          <form id="criarEventoForm" class="form-evento">
+            <div class="form-group">
+              <label for="nomeEvento">Nome do Evento:</label>
+              <input
+                type="text"
+                id="nomeEvento"
+                name="nomeEvento"
+                placeholder="Ex: Workshop de Manutenção"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dataEvento">Data do Evento:</label>
+                <input type="date" id="dataEvento" name="dataEvento" required />
+              </div>
+              <div class="form-group">
+                <label for="horarioEvento">Horário:</label>
+                <input
+                  type="time"
+                  id="horarioEvento"
+                  name="horarioEvento"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="localEvento">Local:</label>
+              <input
+                type="text"
+                id="localEvento"
+                name="localEvento"
+                placeholder="Ex: São Paulo - SP"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="descricaoEvento">Descrição:</label>
+              <textarea
+                id="descricaoEvento"
+                name="descricaoEvento"
+                placeholder="Descreva o evento em detalhes..."
+                rows="5"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="vagas">Número de Vagas:</label>
+              <input
+                type="number"
+                id="vagas"
+                name="vagas"
+                min="1"
+                placeholder="Ex: 50"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-primary">Criar Evento</button>
+            <div
+              id="successMessage"
+              class="success-message"
+              style="display: none"
+            ></div>
+          </form>
+        </div>
+
+        <!-- LISTA DE USUÁRIOS -->
+        <div id="usuarios" class="admin-section">
+          <h2>Usuários Cadastrados</h2>
+          <div class="usuarios-management">
+            <input
+              type="text"
+              id="searchUsuarios"
+              placeholder="Buscar usuários..."
+              class="search-box"
+            />
+            <div id="usuariosList" class="usuarios-list">
+              <table class="usuarios-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                    <th>Data de Cadastro</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="usuariosTableBody">
+                  <tr>
+                    <td colspan="7">Carregando usuários...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- RELATÓRIOS -->
+        <div id="relatorios" class="admin-section">
+          <h2>Relatórios</h2>
+          <div class="relatorios-container">
+            <div class="relatorio-card">
+              <h3>Eventos por Mês</h3>
+              <canvas id="graficoEventos" style="max-height: 300px"></canvas>
+            </div>
+            <div class="relatorio-card">
+              <h3>Taxa de Inscrição</h3>
+              <p>
+                <strong>Total de Inscrições:</strong>
+                <span id="totalInscricoes">0</span>
+              </p>
+              <p>
+                <strong>Taxa de Confirmação:</strong>
+                <span id="taxaConfirmacao">0%</span>
+              </p>
+              <p>
+                <strong>Taxa de Cancelamento:</strong>
+                <span id="taxaCancelamento">0%</span>
+              </p>
+            </div>
+            <div class="relatorio-card">
+              <h3>Eventos Mais Populares</h3>
+              <ul id="eventosMaisPopulares">
+                <li>Carregando dados...</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
